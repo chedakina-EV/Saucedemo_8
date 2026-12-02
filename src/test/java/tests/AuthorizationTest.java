@@ -1,6 +1,9 @@
 package tests;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -8,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class AuthorizationTest extends BaseTest {
 
     @Test
+    @DisplayName("Проверка с валидными данными.")
     public void validLoginPassword() {
         loginPage.open();
         loginPage.authorization("standard_user", "secret_sauce");
@@ -17,59 +21,21 @@ public class AuthorizationTest extends BaseTest {
         assertEquals("https://www.saucedemo.com/inventory.html", productPage.getCurrentUrl());
     }
 
-    @Test
-    public void lockedOutLogin() {
+    @ParameterizedTest(name = "Проверка логин {0}, пароль {1}")
+    @CsvSource({
+            "locked_out_user, secret_sauce, 'Epic sadface: Sorry, this user has been locked out.'",
+            "'', '', 'Epic sadface: Username is required'",
+            "standard_user, '', 'Epic sadface: Password is required'",
+            "standard_user, Secret_sauce, 'Epic sadface: Username and password do not match any user in this service'",
+            "'', secret_sauce, 'Epic sadface: Username is required'",
+            "Standard_user, secret_sauce, 'Epic sadface: Username and password do not match any user in this service'"
+    })
+    @DisplayName("Проверка с не валидными данными.")
+    public void invalidLoginPassword(String username, String password, String errorExpected) {
         loginPage.open();
-        loginPage.authorization("locked_out_user", "secret_sauce");
+        loginPage.authorization(username, password);
 
         assertTrue(loginPage.errorMsgVisible());
-        assertEquals("Epic sadface: Sorry, this user has been locked out.", loginPage.errorMsgText());
-    }
-
-    @Test
-    public void invalidLoginPassword() {
-        loginPage.open();
-        loginPage.authorization("", "");
-
-        assertTrue(loginPage.errorMsgVisible());
-        assertEquals("Epic sadface: Username is required", loginPage.errorMsgText());
-    }
-
-    @Test
-    public void invalidPassword() {
-        loginPage.open();
-        loginPage.authorization("standard_user", "");
-
-        assertTrue(loginPage.errorMsgVisible());
-        assertEquals("Epic sadface: Password is required", loginPage.errorMsgText());
-    }
-
-    @Test
-    public void errorPassword() {
-        loginPage.open();
-        loginPage.authorization("standard_user", "Secret_sauce");
-
-        assertTrue(loginPage.errorMsgVisible());
-        assertEquals("Epic sadface: Username and password do not match any user in this service",
-                loginPage.errorMsgText());
-    }
-
-    @Test
-    public void invalidLogin() {
-        loginPage.open();
-        loginPage.authorization("", "secret_sauce");
-
-        assertTrue(loginPage.errorMsgVisible());
-        assertEquals("Epic sadface: Username is required", loginPage.errorMsgText());
-    }
-
-    @Test
-    public void errorLogin() {
-        loginPage.open();
-        loginPage.authorization("Standard_user", "secret_sauce");
-
-        assertTrue(loginPage.errorMsgVisible());
-        assertEquals("Epic sadface: Username and password do not match any user in this service",
-                loginPage.errorMsgText());
+        assertEquals(errorExpected, loginPage.errorMsgText());
     }
 }
