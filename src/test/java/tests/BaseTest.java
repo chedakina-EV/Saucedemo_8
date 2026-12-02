@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import pages.CartPage;
 import pages.LoginPage;
 import pages.ProductPage;
 
@@ -14,6 +15,7 @@ public class BaseTest {
     WebDriver driver;
     LoginPage loginPage;
     ProductPage productPage;
+    CartPage cartPage;
 
     @BeforeEach
     public void setUp() {
@@ -24,6 +26,7 @@ public class BaseTest {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
         loginPage = new LoginPage(driver);
         productPage = new ProductPage(driver);
+        cartPage = new CartPage(driver);
     }
 
     @AfterEach

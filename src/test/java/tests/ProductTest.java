@@ -3,10 +3,16 @@ package tests;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ProductTest extends BaseTest{
+    List<String> productList =
+            java.util.List.of("Sauce Labs Bike Light",
+                    "Sauce Labs Fleece Jacket",
+                    "Test.allTheThings() T-Shirt (Red)");
 
     @BeforeEach
     public void authorizationUser() {
@@ -16,10 +22,21 @@ public class ProductTest extends BaseTest{
 
     @Test
     public void addingProductToCart(){
-        productPage.clickElement();
+        productPage.addProductToCart("Sauce Labs Bike Light");
 
         assertTrue(productPage.productInCartVisible());
         assertEquals("1", productPage.getCartText());
         assertEquals("Remove",productPage.getButtonText());
+        assertEquals("rgba(226, 35, 26, 1)", productPage.getColorButton());
+    }
+
+    @Test
+    public void addingProductsToCart() {
+        for(String product : productList){
+            productPage.addProductToCart(product);
+        }
+
+        assertTrue(productPage.productInCartVisible());
+        assertEquals("3", productPage.getCartText());
     }
 }
