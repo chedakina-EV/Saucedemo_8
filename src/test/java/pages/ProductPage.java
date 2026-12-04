@@ -4,17 +4,14 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class ProductPage extends BasePage {
+    private static final String ADD_TO_CART =
+            "//*[text()='%s']//ancestor::div[@class='inventory_item']//child::button[text()='Add to cart']";
     private final By title = By.className("title");
     private final By elemCart = By.className("shopping_cart_badge");
-    private final By buttonProduct = By.id("add-to-cart-sauce-labs-backpack");
     private final By buttonRemove = By.id("remove-sauce-labs-backpack");
 
     public ProductPage(WebDriver driver) {
         super(driver);
-    }
-
-    public void clickElement() {
-        driver.findElement(buttonProduct).click();
     }
 
     public boolean pageTitleVisible() {
@@ -36,4 +33,12 @@ public class ProductPage extends BasePage {
     public String getCartText() {return driver.findElement(elemCart).getText();}
 
     public String getButtonText() {return driver.findElement(buttonRemove).getText();}
+
+    public String getColorButton() {
+       return driver.findElement(buttonRemove).getCssValue("color");
+    }
+
+    public void addProductToCart(String productName) {
+        driver.findElement(By.xpath(ADD_TO_CART.formatted(productName))).click();
+    }
 }
