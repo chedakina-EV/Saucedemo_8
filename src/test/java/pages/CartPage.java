@@ -17,9 +17,7 @@ public class CartPage extends BasePage{
         super(driver);
     }
 
-    public void clickLink() {
-        driver.findElement(cartLink).click();
-    }
+    public void clickLink() { driver.findElement(cartLink).click(); }
 
     public String getCurrentUrl() {
         return driver.getCurrentUrl();
