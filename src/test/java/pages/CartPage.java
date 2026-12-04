@@ -13,27 +13,17 @@ public class CartPage extends BasePage{
     private final By product = By.className("inventory_item_name");
     private final By checkoutButton = By.id("checkout");
 
-    public CartPage(WebDriver driver) {
-        super(driver);
-    }
+    public CartPage(WebDriver driver) { super(driver); }
 
     public void clickLink() { driver.findElement(cartLink).click(); }
 
-    public String getCurrentUrl() {
-        return driver.getCurrentUrl();
-    }
+    public String getCurrentUrl() { return driver.getCurrentUrl(); }
 
-    public boolean pageTitleVisible() {
-        return driver.findElement(title).isDisplayed();
-    }
+    public boolean pageTitleVisible() { return driver.findElement(title).isDisplayed(); }
 
-    public String getTitleText() {
-        return driver.findElement(title).getText();
-    }
+    public String getTitleText() { return driver.findElement(title).getText(); }
 
-    public boolean productVisible() {
-        return driver.findElement(product).isDisplayed();
-    }
+    public boolean productVisible() { return driver.findElement(product).isDisplayed(); }
 
     public String getProductName() { return driver.findElement(product).getText(); }
 
