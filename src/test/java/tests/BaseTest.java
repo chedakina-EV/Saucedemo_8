@@ -8,7 +8,6 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import pages.CartPage;
 import pages.LoginPage;
 import pages.ProductPage;
-import utils.PropertyReader;
 
 import java.time.Duration;
 
