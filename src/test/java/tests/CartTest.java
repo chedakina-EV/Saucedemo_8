@@ -1,12 +1,14 @@
 package tests;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static user.UserFactory.standardUser;
 
 public class CartTest extends BaseTest{
     List<String> productList =
@@ -17,10 +19,11 @@ public class CartTest extends BaseTest{
     @BeforeEach
     public void authorizationUser() {
         loginPage.open();
-        loginPage.authorization("standard_user", "secret_sauce");
+        loginPage.authorization(standardUser());
     }
 
     @Test
+    @DisplayName("Проверка перехода на страницу Корзина")
     public void checkGoToCart() {
         productPage.addProductToCart("Sauce Labs Bike Light");
         cartPage.clickLink();
@@ -33,6 +36,7 @@ public class CartTest extends BaseTest{
     }
 
     @Test
+    @DisplayName("Провекра списка добавленых продуктов в корзину.")
     public void countProductsInCart() {
         for(String product : productList){
             productPage.addProductToCart(product);
@@ -43,6 +47,7 @@ public class CartTest extends BaseTest{
     }
 
     @Test
+    @DisplayName("Проверка цвета кнопки.")
     public void colorButtonCheckout() {
         productPage.addProductToCart("Sauce Labs Bike Light");
         cartPage.clickLink();
