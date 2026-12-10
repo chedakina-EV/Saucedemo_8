@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import user.User;
 
 public class LoginPage extends BasePage{
     private final By loginInput = By.id("user-name");
@@ -17,9 +18,9 @@ public class LoginPage extends BasePage{
         driver.get(BASE_URL);
     }
 
-    public void authorization(String username, String password) {
-        driver.findElement(loginInput).sendKeys(username);
-        driver.findElement(passwordInput).sendKeys(password);
+    public void authorization(User user) {
+        driver.findElement(loginInput).sendKeys(user.getUser());
+        driver.findElement(passwordInput).sendKeys(user.getPassword());
         driver.findElement(loginButton).click();
     }
 
