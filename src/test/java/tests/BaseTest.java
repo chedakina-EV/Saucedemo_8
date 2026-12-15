@@ -1,5 +1,6 @@
 package tests;
 
+import lombok.Getter;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -13,16 +14,13 @@ import utils.AllureScreenshotExtension;
 
 import java.time.Duration;
 
+@Getter
 @ExtendWith(AllureScreenshotExtension.class)
 public class BaseTest {
     WebDriver driver;
     LoginPage loginPage;
     ProductPage productPage;
     CartPage cartPage;
-
-    public WebDriver getDriver() {
-        return driver;
-    }
 
     @BeforeEach
     public void setUp() {
