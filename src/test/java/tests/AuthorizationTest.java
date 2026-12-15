@@ -1,5 +1,9 @@
 package tests;
 
+import enums.ErrorMessage;
+import enums.PageUrl;
+import enums.TitleName;
+import io.qameta.allure.Epic;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -14,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.standardUser;
 
+@Epic("Форма авторизации.")
 public class AuthorizationTest extends BaseTest {
 
     @Test
@@ -23,8 +28,8 @@ public class AuthorizationTest extends BaseTest {
         loginPage.authorization(standardUser());
 
         assertTrue(productPage.pageTitleVisible());
-        assertEquals("Products", productPage.getTitleText());
-        assertEquals("https://www.saucedemo.com/inventory.html", productPage.getCurrentUrl());
+        assertEquals(TitleName.TITLE_PRODUCT_PAGE.getTitle(), productPage.getTitleText());
+        assertEquals(PageUrl.PRODUCT_PAGE_URL.getPageUrl(), productPage.getCurrentUrl());
     }
 
     @ParameterizedTest
@@ -41,19 +46,17 @@ public class AuthorizationTest extends BaseTest {
     private static Stream<Arguments> provideDataUserPasswordMsg() {
         return Stream.of(
                 Arguments.of(
-                        UserFactory.lockedUser(), "Epic sadface: Sorry, this user has been locked out."),
+                        UserFactory.lockedUser(), ErrorMessage.LOCKED_USER.getErrorText()),
                 Arguments.of(
-                        UserFactory.emptyAll(), "Epic sadface: Username is required"),
+                        UserFactory.emptyAll(), ErrorMessage.EMPTY_USER.getErrorText()),
                 Arguments.of(
-                        UserFactory.emptyPassword(), "Epic sadface: Password is required"),
+                        UserFactory.emptyPassword(), ErrorMessage.EMPTY_PASSWORD.getErrorText()),
                 Arguments.of(
-                        UserFactory.invalidPassword(),
-                        "Epic sadface: Username and password do not match any user in this service"),
+                        UserFactory.invalidPassword(), ErrorMessage.INVALID_PASSWORD_USER.getErrorText()),
                 Arguments.of(
-                        UserFactory.emptyUser(), "Epic sadface: Username is required"),
+                        UserFactory.emptyUser(), ErrorMessage.EMPTY_USER.getErrorText()),
                 Arguments.of(
-                        UserFactory.invalidUser(),
-                        "Epic sadface: Username and password do not match any user in this service")
+                        UserFactory.invalidUser(), ErrorMessage.INVALID_PASSWORD_USER.getErrorText())
         );
     }
 }
