@@ -17,7 +17,7 @@ import java.time.Duration;
 @Getter
 @ExtendWith(AllureScreenshotExtension.class)
 public class BaseTest {
-    WebDriver driver;
+    private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
     LoginPage loginPage;
     ProductPage productPage;
     CartPage cartPage;
@@ -27,15 +27,28 @@ public class BaseTest {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("start-maximized");
         options.addArguments("guest");
-        driver = new ChromeDriver(options);
+        WebDriver driver = new ChromeDriver(options);
+        DRIVER.set(driver);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
         loginPage = new LoginPage(driver);
         productPage = new ProductPage(driver);
         cartPage = new CartPage(driver);
     }
 
+    public WebDriver getDriver() {
+        return DRIVER.get();
+    }
+
     @AfterEach
     public void tearDown() {
-        driver.quit();
+        WebDriver driver = DRIVER.get();
+
+        if (driver != null){
+            try {
+                driver.quit();
+            } finally {
+                DRIVER.remove();
+            }
+        }
     }
 }
