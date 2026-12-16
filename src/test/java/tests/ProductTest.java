@@ -1,5 +1,7 @@
 package tests;
 
+import enums.ProductName;
+import io.qameta.allure.Epic;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -10,11 +12,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.standardUser;
 
+@Epic("Страница товаров")
 public class ProductTest extends BaseTest{
     List<String> productList =
-            java.util.List.of("Sauce Labs Bike Light",
-                    "Sauce Labs Fleece Jacket",
-                    "Test.allTheThings() T-Shirt (Red)");
+            List.of(
+                    ProductName.PRODUCT_1.getProductName(),
+                    ProductName.PRODUCT_2.getProductName(),
+                    ProductName.PRODUCT_3.getProductName()
+            );
 
     @BeforeEach
     public void authorizationUser() {
@@ -25,7 +30,7 @@ public class ProductTest extends BaseTest{
     @Test
     @DisplayName("Проверка на добавление продукта в корзину.")
     public void addingProductToCart(){
-        productPage.addProductToCart("Sauce Labs Bike Light");
+        productPage.addProductToCart(ProductName.PRODUCT_1.getProductName());
 
         assertTrue(productPage.productInCartVisible());
         assertEquals("1", productPage.getCartText());

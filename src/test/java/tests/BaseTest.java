@@ -1,16 +1,21 @@
 package tests;
 
+import lombok.Getter;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import pages.CartPage;
 import pages.LoginPage;
 import pages.ProductPage;
+import utils.AllureScreenshotExtension;
 
 import java.time.Duration;
 
+@Getter
+@ExtendWith(AllureScreenshotExtension.class)
 public class BaseTest {
     WebDriver driver;
     LoginPage loginPage;

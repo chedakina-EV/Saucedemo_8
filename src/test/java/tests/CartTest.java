@@ -1,5 +1,9 @@
 package tests;
 
+import enums.PageUrl;
+import enums.ProductName;
+import enums.TitleName;
+import io.qameta.allure.Epic;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -10,11 +14,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.standardUser;
 
+@Epic("Корзина")
 public class CartTest extends BaseTest{
     List<String> productList =
-            java.util.List.of("Sauce Labs Bike Light",
-                    "Sauce Labs Fleece Jacket",
-                    "Test.allTheThings() T-Shirt (Red)");
+            List.of(
+                    ProductName.PRODUCT_1.getProductName(),
+                    ProductName.PRODUCT_2.getProductName(),
+                    ProductName.PRODUCT_3.getProductName()
+            );
 
     @BeforeEach
     public void authorizationUser() {
@@ -25,14 +32,14 @@ public class CartTest extends BaseTest{
     @Test
     @DisplayName("Проверка перехода на страницу Корзина")
     public void checkGoToCart() {
-        productPage.addProductToCart("Sauce Labs Bike Light");
+        productPage.addProductToCart(ProductName.PRODUCT_1.getProductName());
         cartPage.clickLink();
 
         assertTrue(cartPage.pageTitleVisible());
-        assertEquals("Your Cart", cartPage.getTitleText());
-        assertEquals("https://www.saucedemo.com/cart.html", cartPage.getCurrentUrl());
+        assertEquals(TitleName.TITLE_CART_PAGE.getTitle(), cartPage.getTitleText());
+        assertEquals(PageUrl.CART_PAGE_URL.getPageUrl(), cartPage.getCurrentUrl());
         assertTrue(cartPage.productVisible());
-        assertEquals("Sauce Labs Backpack", cartPage.getProductName());
+        assertEquals(ProductName.PRODUCT_1.getProductName(), cartPage.getProductName());
     }
 
     @Test
@@ -49,7 +56,7 @@ public class CartTest extends BaseTest{
     @Test
     @DisplayName("Проверка цвета кнопки.")
     public void colorButtonCheckout() {
-        productPage.addProductToCart("Sauce Labs Bike Light");
+        productPage.addProductToCart(ProductName.PRODUCT_1.getProductName());
         cartPage.clickLink();
 
         assertTrue(cartPage.buttonVisible());

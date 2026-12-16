@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -38,6 +39,7 @@ public class ProductPage extends BasePage {
        return driver.findElement(buttonRemove).getCssValue("color");
     }
 
+    @Step("Добавить товар в корзину.")
     public void addProductToCart(String productName) {
         driver.findElement(By.xpath(ADD_TO_CART.formatted(productName))).click();
     }
