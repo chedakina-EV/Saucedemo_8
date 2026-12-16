@@ -16,6 +16,7 @@
         <selenium.version>4.49.0</selenium.version>
         <lombok.version>1.18.48</lombok.version>
         <aspectjweaver.version>1.9.27</aspectjweaver.version>
+        <allure-junit5.version>2.35.5</allure-junit5.version>
     </properties>
 
     <dependencies>
@@ -53,7 +54,7 @@
         <dependency>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-junit5</artifactId>
-            <version>2.35.5</version>
+            <version>${allure-junit5.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
