@@ -4,7 +4,6 @@ import enums.ErrorMessage;
 import enums.PageUrl;
 import enums.TitleName;
 import io.qameta.allure.Epic;
-import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -23,7 +22,6 @@ public class AuthorizationTest extends BaseTest {
     @Test
     @DisplayName("Проверка с валидными данными.")
     public void validLoginPassword() {
-        SoftAssertions softly = new SoftAssertions();
         loginPage.open();
         loginPage.authorization(standardUser());
 
@@ -37,7 +35,6 @@ public class AuthorizationTest extends BaseTest {
     @MethodSource("provideDataUserPasswordMsg")
     @DisplayName("Проверка с не валидными данными.")
     public void invalidLoginPassword(User dynamicValue, String errorExpected) {
-        SoftAssertions softly = new SoftAssertions();
         loginPage.open();
         loginPage.authorization(dynamicValue);
 

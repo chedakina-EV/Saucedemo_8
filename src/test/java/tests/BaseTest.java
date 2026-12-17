@@ -1,6 +1,7 @@
 package tests;
 
 import lombok.Getter;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,6 +22,8 @@ public class BaseTest {
     LoginPage loginPage;
     ProductPage productPage;
     CartPage cartPage;
+    SoftAssertions softly;
+
 
     @BeforeEach
     public void setUp() {
@@ -33,6 +36,7 @@ public class BaseTest {
         loginPage = new LoginPage(driver);
         productPage = new ProductPage(driver);
         cartPage = new CartPage(driver);
+        softly = new SoftAssertions();
     }
 
     public WebDriver getDriver() {
