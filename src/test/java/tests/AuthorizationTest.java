@@ -14,8 +14,6 @@ import user.UserFactory;
 
 import java.util.stream.Stream;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.standardUser;
 
 @Epic("Форма авторизации.")
@@ -27,9 +25,10 @@ public class AuthorizationTest extends BaseTest {
         loginPage.open();
         loginPage.authorization(standardUser());
 
-        assertTrue(productPage.pageTitleVisible());
-        assertEquals(TitleName.TITLE_PRODUCT_PAGE.getTitle(), productPage.getTitleText());
-        assertEquals(PageUrl.PRODUCT_PAGE_URL.getPageUrl(), productPage.getCurrentUrl());
+        softly.assertThat(productPage.pageTitleVisible()).isTrue();
+        softly.assertThat(productPage.getTitleText()).isEqualTo(TitleName.TITLE_PRODUCT_PAGE.getTitle());
+        softly.assertThat( productPage.getCurrentUrl()).isEqualTo(PageUrl.PRODUCT_PAGE_URL.getPageUrl());
+        softly.assertAll();
     }
 
     @ParameterizedTest
@@ -39,8 +38,9 @@ public class AuthorizationTest extends BaseTest {
         loginPage.open();
         loginPage.authorization(dynamicValue);
 
-        assertTrue(loginPage.errorMsgVisible());
-        assertEquals(errorExpected, loginPage.errorMsgText());
+        softly.assertThat(loginPage.errorMsgVisible()).isTrue();
+        softly.assertThat(loginPage.errorMsgText()).isEqualTo(errorExpected);
+        softly.assertAll();
     }
 
     private static Stream<Arguments> provideDataUserPasswordMsg() {

@@ -33,14 +33,19 @@ public class AllureScreenshotExtension
             return;
         }
 
-        byte[] screenshot = ((TakesScreenshot) driver)
-                .getScreenshotAs(OutputType.BYTES);
+        try {
+            byte[] screenshot = ((TakesScreenshot) driver)
+                    .getScreenshotAs(OutputType.BYTES);
 
-        Allure.addAttachment(
-                "Screenshot on failure",
-                "image/png",
-                new ByteArrayInputStream(screenshot),
-                ".png"
-        );
+            Allure.addAttachment(
+                    "Screenshot on failure",
+                    "image/png",
+                    new ByteArrayInputStream(screenshot),
+                    ".png"
+            );
+        } catch (Exception exception) {
+            //Ошибка создания скриншота не должна скрывать
+            //первоначальную ошибку теста.
+        }
     }
 }
